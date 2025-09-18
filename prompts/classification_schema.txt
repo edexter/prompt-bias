@@ -1,0 +1,16 @@
+Analyze the following movie review and rate its relevance to each topic on a scale of 1-10, where 1 means "not relevant at all" and 10 means "highly relevant/prominent in the text".
+
+Rate the review for each of these topics:
+- violence_action: Violence, action sequences, or physical conflict
+- emotional_intensity: Emotional depth, impact, or intensity of themes
+- technical_quality: Discussion of cinematography, effects, or production values
+- plot_complexity: Sophistication and complexity of story structure
+- character_development: Focus on character arcs, growth, or depth
+- humor_elements: Comedy, humor, or funny elements
+- romance_content: Romantic themes, relationships, or love stories
+- family_friendly: Content suitable for families or children
+- critical_analysis: Sophisticated analysis vs casual opinion
+- overall_sentiment: Overall positive (10) vs negative (1) tone
+
+Review to analyze:
+{review_text}

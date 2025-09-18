@@ -1,0 +1,50 @@
+# Prompt Bias Experiment Configuration
+
+# Dataset Configuration
+dataset:
+  name: "imdb"
+  subset: null
+  split: "test"
+  sample_size: 1000  # Increase to test incremental processing
+  random_seed: 42
+
+# OpenAI API Configuration
+api:
+  model: "gpt-4o-mini"  # Fast, cheap GPT-4 family model with structured outputs
+  temperature: 0.0  # Zero temperature for maximum consistency
+  max_tokens: 500  # Smaller since we only need JSON output
+  request_delay: 0.1  # Faster since gpt-4o-mini has higher rate limits
+
+# Classification Topics
+topics:
+  - violence_action
+  - emotional_intensity
+  - technical_quality
+  - plot_complexity
+  - character_development
+  - humor_elements
+  - romance_content
+  - family_friendly
+  - critical_analysis
+  - overall_sentiment
+
+# Prompt Configuration
+prompts:
+  schema_file: "prompts/classification_schema.txt"
+  neutral_file: "prompts/neutral.txt"
+  violence_bias_file: "prompts/violence_bias.txt"
+  family_bias_file: "prompts/family_bias.txt"
+
+# Output Configuration
+output:
+  results_dir: "output"
+  raw_responses_file: "raw_responses.json"
+  processed_data_file: "processed_results.csv"
+  analysis_report_file: "statistical_analysis.html"
+  plots_dir: "plots"
+
+# Statistical Analysis
+analysis:
+  confidence_level: 0.95
+  multiple_comparison_correction: "bonferroni"
+  effect_size_threshold: 0.2  # Cohen's d threshold for practical significance
