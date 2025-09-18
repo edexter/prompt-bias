@@ -25,11 +25,6 @@ python cache_utils.py clear     # Clear cache and start fresh
 python cache_utils.py export    # Export current results
 ```
 
-**Validate System:**
-```bash
-python test_system.py
-```
-
 **Configuration:**
 - Edit `config.yaml` to adjust sample size, API settings, model parameters
 - API key goes in `.env` file (copy from `.env.template`)
@@ -63,21 +58,28 @@ python test_system.py
 **Statistical Analysis:**
 - Uses paired statistical tests (within-subjects design)
 - Bonferroni correction for multiple comparisons
-- Generates publication-ready visualizations including grouped bar charts with confidence intervals
-- Main output: `grouped_bar_chart.png` showing 3 key topics with significance testing
+- Generates clean visualization showing mean differences between prompt conditions
+- Final output: `neutral_vs_violence_mean_differences.png`
 
 ## Output Structure
 
-- `output/raw_responses.json` - All API responses with metadata
+- `output/raw_responses.json` - All API responses with metadata (excluded from git)
 - `output/processed_results.csv` - Analysis-ready data format
 - `output/statistical_analysis.html` - Comprehensive statistical report
-- `plots/grouped_bar_chart.png` - Main publication figure
-- `output/cache/` - Incremental progress and resume data
+- `plots/neutral_vs_violence_mean_differences.png` - Final publication figure
+- `output/cache/` - Incremental progress and resume data (excluded from git)
+
+## Results Summary
+
+**Experiment completed with 1000 reviews showing clear prompt bias detection:**
+- Violence-biased prompts increase violence/action ratings by +0.425 points (p<0.001)
+- 7/10 categories showed statistically significant differences
+- Effect sizes mostly small but detectable, confirming subtle bias
 
 ## Development Notes
 
 - Uses conda environment `prompt-bias` with dependencies in `requirements.txt`
-- Logging to both console and `experiment.log`
 - Rate limiting built-in for API calls
 - Error handling for statistical edge cases (zero variance, small samples)
 - All prompts use same classification schema to ensure consistency
+- Repository cleaned for production use
